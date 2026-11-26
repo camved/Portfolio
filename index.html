@@ -743,6 +743,13 @@
         .status.ok      { color: #4ade80; border-color: rgba(74, 222, 128, 0.28); background: rgba(74, 222, 128, 0.07); }
         .status.pending { color: #facc15; border-color: rgba(250, 204, 21, 0.28); background: rgba(250, 204, 21, 0.07); }
 
+        .cep-timeline { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .cep-timeline .card { padding-top: 22px; }
+        .cep-timeline .when { display:block; font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; color: var(--blue-hi); margin-bottom:6px; }
+        .cep-timeline .card.mobility { border-color: rgba(47,139,255,.55); }
+        .cep-timeline .card.medical .when { color:#ff8a65; }
+        .path-letter { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; margin-right:10px; background:#1b2433; color:#fff; }
+        .path-letter.a { background:#e4572e; } .path-letter.b { background: var(--blue); } .path-letter.c { background:#4b5058; }
         .meta {
             font-size: 0.88rem;
             letter-spacing: 0.1em;
@@ -943,7 +950,7 @@
                 </div>
 
                 <figure class="hero-portrait ch reveal" style="--d:120ms">
-                    <img src="photo.png" alt="Camille Vedani" onerror="this.closest('figure').style.display='none'">
+                    <img src="photo-pro.jpg" alt="Camille Vedani" onerror="this.closest('figure').style.display='none'">
                     <figcaption><span>Camille Vedani</span><span aria-hidden="true">·</span><span>Toulouse, FR</span></figcaption>
                 </figure>
             </div>
@@ -1089,6 +1096,8 @@
                             <li>Developing the Kyber SDK to enable remote control with sub-20&nbsp;ms latency.</li>
                             <li>Implementing network protocols based on QUIC and WebTransport for high-performance streaming.</li>
                             <li>Refactoring and optimizing the Rust/Wasm codebase for seamless web browser integration.</li>
+                            <li>Built a WebAssembly bridge that shows Kyber's Rust metrics live in the web client during a stream.</li>
+                            <li>Currently writing an HID (human interface device) mouse driver for remote control.</li>
                         </ul>
                         <p class="note">
                             <strong style="color:#fff;">Professional growth:</strong> adapting to a fast-paced R&amp;D environment,
@@ -1163,6 +1172,19 @@
                             using <strong style="color:#cdd6e2;">Rust</strong> and <strong style="color:#cdd6e2;">WebAssembly</strong> for
                             high-performance browser integration.
                         </p>
+                    </div>
+
+                    <div class="card ch" style="grid-column: 1 / -1;">
+                        <span class="label">Company at a glance</span>
+                        <h3>Situating Kyber</h3>
+                        <ul>
+                            <li><strong style="color:#cdd6e2;">Legal form:</strong> SAS (simplified joint-stock company), founded 2022, head office in Villejuif; offices in Paris, San Francisco and Singapore; about 25 people.</li>
+                            <li><strong style="color:#cdd6e2;">Governance:</strong> founder-led, no parent group. CEO Jean-Baptiste Kempf; his holding Klabs was president 2022–25.</li>
+                            <li><strong style="color:#cdd6e2;">Value chain:</strong> Kyber builds no robots. It sells the software layer between machines (robots, drones, vehicles, remote PCs) and the people or AI agents who control them.</li>
+                            <li><strong style="color:#cdd6e2;">Business model:</strong> open core. Free SDK under AGPLv3, paid commercial licence, support and custom integration.</li>
+                            <li><strong style="color:#cdd6e2;">Figures:</strong> revenue €320k in FY 2025-26 (Kyber COO, authorised for publication); $5M seed round (≈ €4.3M) in June 2026, led by Lightspeed with OVNI Capital and Kima Ventures. Operating margin not published: my estimate is about −380% (≈ €1.5M of costs for €0.32M of revenue), so roughly two years of runway.</li>
+                        </ul>
+                        <p class="note">Sources: BODACC, 02/11/2025 · <a href="https://techcrunch.com/2026/06/19/he-made-your-free-video-player-run-smoothly-now-hes-doing-that-for-robots/" target="_blank" rel="noopener">TechCrunch, 19/06/2026</a> · <a href="https://www.morganlewis.com/news/2026/06/morgan-lewis-advises-lightspeed-venture-partners-on-its-investment-in-kyber" target="_blank" rel="noopener">Morgan Lewis, 11/06/2026</a>. Full analysis in my <a href="CEP_Deck_VEDANI_Kyber.pdf" target="_blank" rel="noopener">CEP deck</a>.</p>
                     </div>
 
                     <div class="card ch-tr" style="grid-column: 1 / -1;">
@@ -1266,6 +1288,58 @@
                 </div>
 
                 <div class="section-head reveal" style="margin:70px 0 30px;">
+                    <span class="label">Career Evolution Plan 2026 – 2031</span>
+                    <h2 style="font-size:clamp(1.6rem,3vw,2.1rem);">From real-time machines to safe, open insulin pumps</h2>
+                    <p>Five years, one mobility step, three paths explored and one choice for now. Why this goal: I am diabetic, and I want insulin pumps that are safe, open and affordable for everyone.</p>
+                </div>
+
+                <div class="cep-timeline reveal">
+                    <div class="card ch"><span class="when">2026 – 27 · now</span><h3>Apprentice at Kyber</h3><p>M1 at ENSEEIHT. WebAssembly metrics bridge done; HID mouse driver in progress.</p></div>
+                    <div class="card ch mobility"><span class="when">Winter 2027 – 28</span><h3>Mobility: TU Munich</h3><p>Six-month exchange in electronics &amp; automation. Fallback: Luleå, agreement signed. <a href="#mobility" class="link-arrow">Details</a></p></div>
+                    <div class="card ch"><span class="when">2028</span><h3>Engineer at Kyber</h3><p>Engineering degree, then embedded &amp; real-time engineer (Plan B).</p></div>
+                    <div class="card ch medical"><span class="when">2029 – 30</span><h3>Learn medical rules</h3><p>EU MDR (Regulation 2017/745) and IEC 62304, the medical-device software standard. Contribute to open-source automated insulin delivery.</p></div>
+                    <div class="card ch medical"><span class="when">2031 · checkpoint</span><h3>Go / no-go for Plan A</h3><p>Only with a working prototype, a clinical partner and funding. Otherwise I stay on Plan B or move to Plan C.</p></div>
+                </div>
+
+                <div class="grid reveal" style="margin-top:18px;">
+                    <div class="card ch">
+                        <h3><span class="path-letter a">A</span>Med-tech start-up</h3>
+                        <p>Found a company building an open-source insulin pump with over-the-air updates. My long-term goal, not yet: a closed-loop pump is a Class III device under EU MDR, and Tidepool Loop took about five years to reach FDA clearance (2018 → 2023).</p>
+                        <span class="status pending">Destination · 2031 checkpoint</span>
+                    </div>
+                    <div class="card ch">
+                        <h3><span class="path-letter b">B</span>Grow at Kyber</h3>
+                        <p>Embedded &amp; real-time engineer. Same core problem as a pump: a control loop where every millisecond counts. Open source and start-up pace build exactly the skills Plan A needs.</p>
+                        <span class="status ok">Chosen now</span>
+                    </div>
+                    <div class="card ch">
+                        <h3><span class="path-letter c">C</span>Safety-critical industry</h3>
+                        <p>Embedded engineer in an established aerospace or med-tech company. Safety net if Kyber's runway ends, and a way to learn certification culture.</p>
+                        <span class="status pending">Safety net</span>
+                    </div>
+                </div>
+
+                <div class="grid reveal" style="margin-top:18px;">
+                    <div class="card ch">
+                        <span class="label">Strength · with evidence</span>
+                        <h3>Creative technical problem-solving</h3>
+                        <p>I built a WebAssembly bridge that shows Kyber's Rust metrics live in the web client during a stream.</p>
+                        <p class="meta">MBTI profile: ENFP (extraverted, intuitive, feeling, perceiving)</p>
+                    </div>
+                    <div class="card ch">
+                        <span class="label">Weakness · and what I do about it</span>
+                        <h3>Taking on too much at once</h3>
+                        <p>One task in progress at a time, priorities checked with my tutor.</p>
+                    </div>
+                    <div class="card ch">
+                        <span class="label">Sources</span>
+                        <h3>Why Plan B comes first</h3>
+                        <p><a href="https://doi.org/10.1177/19322968231164166" target="_blank" rel="noopener">Braune et al., 2023</a> · <a href="https://doi.org/10.1111/dme.15246" target="_blank" rel="noopener">Downey et al., 2024</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32017R0745" target="_blank" rel="noopener">EU MDR, Annex VIII</a></p>
+                        <a href="CEP_Deck_VEDANI_Kyber.pdf" target="_blank" rel="noopener" class="link-arrow">Full plan in my CEP deck</a>
+                    </div>
+                </div>
+
+                <div class="section-head reveal" style="margin:70px 0 30px;">
                     <h2 style="font-size:clamp(1.6rem,3vw,2.1rem);">Inspiration &amp; Network</h2>
                     <p><strong style="color:var(--strong); font-weight:500;">Professional Network:</strong> Active member of the ENSEEIHT Alumni Association and regular attendee of Toulouse Embedded Systems Meetups.</p>
                 </div>
@@ -1319,23 +1393,24 @@
                     <h2>Going abroad</h2>
                     <p>
                         Targeting universities with strong embedded systems, robotics or real-time OS programs.
-                        <strong style="color:#cdd6e2;">Plan A: TU Munich</strong> · <strong style="color:#cdd6e2;">Plan B: Luleå</strong>, where the exchange agreement is already confirmed.
+                        <strong style="color:#cdd6e2;">First choice: TU Munich</strong> · <strong style="color:#cdd6e2;">Fallback: Luleå</strong>, where the exchange agreement is already confirmed. Planned for the winter semester 2027–28.
                     </p>
                 </div>
 
                 <div class="grid">
                     <div class="card ch reveal">
-                        <span class="label">Plan A · Germany 🇩🇪</span>
+                        <span class="label">First choice · Germany 🇩🇪</span>
                         <h3>TU Munich (TUM)</h3>
                         <p class="meta">Electronics &amp; automation (ISCED 0714) · winter semester · course compatibility checked</p>
                         <p>Elite technical university at the heart of Europe's embedded-systems industry (Siemens, BMW). Strong research in real-time computing and robotics (MIRMI) — ideal for critical systems.</p>
-                        <a href="cover-letters/CoverLetter_TUM.pdf" target="_blank" rel="noopener" class="link-arrow">Cover letter — TUM</a>
+                        <a href="cover-letters/CoverLetter_TUM.pdf" target="_blank" rel="noopener" class="link-arrow">Cover letter — TUM (EN)</a><br>
+                        <a href="cover-letters/LettreMotivation_TUM_FR.pdf" target="_blank" rel="noopener" class="link-arrow">Lettre de motivation — TUM (FR)</a>
                         <br>
                         <span class="status pending">Partnership in progress · nomination required</span>
                     </div>
 
                     <div class="card ch reveal" style="--d:80ms">
-                        <span class="label">Alternative · Sweden 🇸🇪</span>
+                        <span class="label">Third option · Sweden 🇸🇪</span>
                         <h3>KTH Royal Institute of Technology</h3>
                         <p class="meta">Dependable embedded systems · School of EECS, Stockholm</p>
                         <p>Specific focus on dependable systems and formal methods, plus strong medical-technology research. Close ties with industrial leaders (Ericsson, Scania).</p>
@@ -1345,7 +1420,7 @@
                     </div>
 
                     <div class="card ch reveal" style="--d:140ms">
-                        <span class="label">Plan B · Sweden 🇸🇪</span>
+                        <span class="label">Fallback · Sweden 🇸🇪</span>
                         <h3>Luleå University of Technology (LTU)</h3>
                         <p class="meta">Embedded &amp; cyber-physical systems · EISLAB · Space engineering</p>
                         <p>Applied, industry-oriented research on embedded systems built for harsh environments, close to the Esrange Space Center — robustness that medical devices also demand.</p>
@@ -1367,33 +1442,44 @@
                 <div class="section-head reveal">
                     <span class="label">CEP · Career &amp; employability</span>
                     <h2>Application kit</h2>
-                    <p>Everything in one place: CVs tailored to each target university, my TU Munich cover letter, and my LinkedIn profile.</p>
+                    <p>Everything the CEP asks for, in one place: CVs and cover letters in French and English, my LinkedIn profile and my five-slide presentation deck.</p>
                 </div>
 
                 <div class="grid">
                     <div class="card ch reveal">
-                        <span class="label">Tailored CVs</span>
-                        <h3>One CV per university</h3>
-                        <p>Exchange semester (winter semester), adapted to each program.</p>
-                        <a href="CV_VEDANI_TUM_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV — TU Munich (plan A)</a><br>
-                        <a href="CV_VEDANI_LTU_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV — Luleå (plan B)</a><br>
-                        <a href="CV_VEDANI_KTH_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV — KTH</a>
+                        <span class="label">Presentation · 1 Dec. 2026</span>
+                        <h3>CEP deck — Kyber</h3>
+                        <p>Five slides: company one-pager, two slides of economic figures, my career infographic, bibliography.</p>
+                        <a href="CEP_Deck_VEDANI_Kyber.pdf" target="_blank" rel="noopener" class="link-arrow">Deck (PDF)</a><br>
+                        <a href="CEP_Deck_VEDANI_Kyber.pptx" target="_blank" rel="noopener" class="link-arrow">Deck (PowerPoint)</a>
                     </div>
 
                     <div class="card ch reveal" style="--d:80ms">
-                        <span class="label">Tailored for TU Munich</span>
-                        <h3>Cover letter — TUM</h3>
-                        <p>Why TU Munich, and what I would bring.</p>
-                        <a href="cover-letters/CoverLetter_TUM.pdf" target="_blank" rel="noopener" class="link-arrow">Cover letter — TUM</a>
+                        <span class="label">CV · FR &amp; EN</span>
+                        <h3>CVs</h3>
+                        <p>General CVs, plus one English CV tailored to each target university (winter semester exchange).</p>
+                        <a href="CV_VEDANI_FR.pdf" target="_blank" rel="noopener" class="link-arrow">CV (FR)</a><br>
+                        <a href="CV_VEDANI_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV (EN)</a><br>
+                        <a href="CV_VEDANI_TUM_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV — TU Munich (first choice)</a><br>
+                        <a href="CV_VEDANI_LTU_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV — Luleå (fallback)</a><br>
+                        <a href="CV_VEDANI_KTH_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV — KTH</a>
                     </div>
 
                     <div class="card ch reveal" style="--d:140ms">
-                        <span class="label">General</span>
-                        <h3>CV &amp; profile</h3>
-                        <p>General CVs and my professional profile.</p>
-                        <a href="CV_VEDANI_EN.pdf" target="_blank" rel="noopener" class="link-arrow">CV (EN)</a><br>
-                        <a href="CV_VEDANI_FR.pdf" target="_blank" rel="noopener" class="link-arrow">CV (FR)</a><br>
-                        <a href="https://www.linkedin.com/in/camille-vedani-280967270" target="_blank" rel="noopener" class="link-arrow">LinkedIn</a>
+                        <span class="label">Cover letters · FR &amp; EN</span>
+                        <h3>Mobility applications</h3>
+                        <p>Why each university, and what I would bring.</p>
+                        <a href="cover-letters/LettreMotivation_TUM_FR.pdf" target="_blank" rel="noopener" class="link-arrow">Lettre de motivation — TUM (FR)</a><br>
+                        <a href="cover-letters/CoverLetter_TUM.pdf" target="_blank" rel="noopener" class="link-arrow">Cover letter — TUM (EN)</a><br>
+                        <a href="cover-letters/CoverLetter_LTU.pdf" target="_blank" rel="noopener" class="link-arrow">Cover letter — Luleå (EN)</a><br>
+                        <a href="cover-letters/CoverLetter_KTH.pdf" target="_blank" rel="noopener" class="link-arrow">Cover letter — KTH (EN)</a>
+                    </div>
+
+                    <div class="card ch reveal" style="--d:200ms">
+                        <span class="label">Profile</span>
+                        <h3>LinkedIn</h3>
+                        <p>Kept up to date, in line with my career plan.</p>
+                        <a href="https://www.linkedin.com/in/camille-vedani-280967270" target="_blank" rel="noopener" class="link-arrow">LinkedIn profile</a>
                     </div>
                 </div>
             </div>

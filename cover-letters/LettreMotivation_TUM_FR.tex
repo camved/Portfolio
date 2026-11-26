@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+% ---------- Anglo-Saxon business letter ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[import,main]{french}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{1F4E79}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+\pagestyle{empty}
+
+% ---------- Sender (edit here) ----------
+\newcommand{\myname}{Camille Vedani}
+\newcommand{\myaddress}{Toulouse, France}
+\newcommand{\myphone}{+33 6 29 27 59 31}
+\newcommand{\myemail}{camille.vedani@outlook.fr}
+
+\begin{document}
+
+% ---------- Letterhead ----------
+{\LARGE\bfseries\color{accent}\myname}\par
+\vspace{-0.5em}{\color{accent}\rule{\linewidth}{0.8pt}}\par
+\vspace{-0.6em}{\small \myaddress\enspace$\cdot$\enspace \myphone\enspace$\cdot$\enspace
+\href{mailto:camille.vedani@outlook.fr}{\myemail}\\
+\href{https://www.linkedin.com/in/camille-vedani-280967270}{linkedin.com/in/camille-vedani-280967270}\enspace$\cdot$\enspace
+\href{https://github.com/camved}{github.com/camved}}\par
+\vspace{1em}
+
+\today
+
+Julia Cyllok, Coordinator ECE -- Student Exchange Incoming\\
+TUM School of Computation, Information and Technology\\
+Technical University of Munich\\
+Arcisstraße 21, 80333 München, Allemagne
+
+\textbf{Objet : candidature à un semestre d'échange (six mois) en systèmes embarqués et temps réel}
+
+Madame,
+
+Je suis élève ingénieure en deuxième année à l'ENSEEIHT (Toulouse INP), dans la filière Informatique et Réseaux
+par apprentissage (FISA), et apprentie ingénieure logiciel chez Kyber, une start-up française open source qui
+construit une infrastructure pour les interactions en temps réel. Chez Kyber, je développe un SDK qui permet de
+contrôler des machines à distance avec moins de 20\,ms de latence : j'implémente des protocoles réseau fondés sur
+QUIC et WebTransport et j'optimise notre code Rust/WebAssembly pour son intégration dans le navigateur. Mon parcours
+est volontairement large : deux années de classes préparatoires en sciences du vivant (CPGE BCPST), une double
+licence mathématiques et informatique à Aix-Marseille Université, puis un master~1 en systèmes embarqués et
+connectés à l'Université Toulouse~III. Deux stages de recherche, sur la réduction d'états d'automates probabilistes
+au LIS (CNRS) et sur l'analyse du pire temps d'exécution à l'IRIT, m'ont appris la rigueur de la recherche
+académique. Tout cela sert un même objectif : concevoir des dispositifs médicaux embarqués sûrs et ouverts, comme
+les pompes à insuline.
+
+La Technical University of Munich est pour moi le lieu naturel de cette prochaine étape. Sa réputation parmi les
+meilleures universités techniques d'Europe, ses recherches en systèmes embarqués, en informatique temps réel et en
+robotique, notamment au sein du Munich Institute of Robotics and Machine Intelligence, et sa place au cœur d'un
+écosystème industriel où Siemens, BMW et de nombreuses entreprises de technologies médicales conçoivent des systèmes
+critiques en font un environnement unique. J'ai également vérifié que les enseignements de TUM en électronique et
+automatique correspondent à mon cursus à l'ENSEEIHT. Ce qui m'attire le plus : l'approche de TUM, qui associe
+théorie et matériel, ce que je veux maîtriser avant de travailler sur des dispositifs médicaux.
+
+Je souhaite effectuer un semestre (six mois) dans votre université, dans le cadre de l'accord d'échange en cours de
+mise en place entre l'ENSEEIHT (Toulouse INP) et TUM. J'apporterais de solides compétences en Rust, C/C++ et Python,
+une expérience concrète des réseaux à faible latence, une formation en méthodes formelles et en algorithmique, ainsi
+que l'autonomie acquise en travaillant entièrement à distance dans une équipe internationale anglophone. En retour,
+ce semestre me permettrait d'approfondir les systèmes temps réel et critiques, par des cours et des travaux pratiques
+sur du matériel réel, tout en validant la mobilité internationale requise par mon diplôme d'ingénieur. Je reste à
+votre disposition pour toute information complémentaire sur mon dossier. Vous trouverez ci-joint mon CV et le lien
+vers mon portfolio.
+
+Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.
+
+\vspace{1.8em}
+\myname
+\end{document}
